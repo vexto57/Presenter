@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#07070a" id="meta-theme">
+  <title>DESTROYERS | Cinematic Team Presenter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========== EDITOR ========== -->
+  <div id="setup-screen" class="screen active">
+    <div class="setup-container">
+
+      <header class="setup-header">
+        <div class="logo-mark" id="logo-mark">D</div>
+        <h1 id="header-title">DESTROYERS</h1>
+        <p class="tagline">Cinematic Team Presentation Builder</p>
+      </header>
+
+      <!-- TEAM -->
+      <section class="card team-meta">
+        <h2 class="card-title">Team</h2>
+
+        <label for="team-name">Team name</label>
+        <input type="text" id="team-name" maxlength="30" autocomplete="off">
+
+        <label for="team-motto">Motto</label>
+        <input type="text" id="team-motto" maxlength="70" autocomplete="off">
+
+        <label>Team colour</label>
+        <div class="color-row">
+          <div id="swatches" class="swatches" role="group" aria-label="Colour presets"></div>
+          <label class="color-custom" title="Custom colour">
+            <input type="color" id="team-color" value="#c9a227" aria-label="Custom colour">
+            <span>Custom</span>
+          </label>
+        </div>
+
+        <label for="team-duration">Time per slide: <output id="duration-out">6</output>s</label>
+        <input type="range" id="team-duration" min="3" max="12" step="0.5" value="6">
+        <p class="hint" id="runtime-hint"></p>
+
+        <label>Background music (optional)</label>
+        <div class="music-row">
+          <button type="button" class="btn-ghost" id="btn-music">Choose audio file</button>
+          <span id="music-name" class="muted-text">None</span>
+          <button type="button" class="btn-ghost small" id="btn-music-clear" hidden>Remove</button>
+        </div>
+        <input type="file" id="music-file" accept="audio/*" hidden>
+      </section>
+
+      <!-- MEMBERS (coach, goalkeeper, players are rendered by js/app.js) -->
+      <div id="members-list"></div>
+
+      <div class="add-row">
+        <button type="button" class="btn-add" id="add-player">+ Add player</button>
+      </div>
+
+      <div class="actions-bar">
+        <button type="button" class="btn-ghost" id="btn-reset">Reset all</button>
+        <button type="button" class="btn-primary" id="btn-generate">Generate Cinematic Presentation</button>
+      </div>
+      <p class="note">Photos are resized in your browser and saved on this device only. Nothing is uploaded anywhere.</p>
+    </div>
+  </div>
+
+  <!-- ========== PRESENTATION ========== -->
+  <div id="presentation-screen" class="screen" aria-live="polite">
+    <div id="bg">
+      <div class="beam beam-l"></div>
+      <div class="beam beam-r"></div>
+      <div class="pitch"></div>
+      <div class="grain"></div>
+    </div>
+    <div id="vignette"></div>
+
+    <div id="stage">
+      <div id="title-layer" class="layer">
+        <div class="divider"></div>
+        <div class="team-name" id="title-name"></div>
+        <div class="motto" id="title-motto"></div>
+        <div class="divider"></div>
+      </div>
+
+      <div id="track-wrap"><div id="track"></div></div>
+
+      <div id="end-layer" class="layer">
+        <div class="team-name" id="end-name"></div>
+        <div class="motto">We Destroy Limits</div>
+        <div class="divider"></div>
+        <button type="button" class="btn-primary small" id="btn-replay">Replay</button>
+      </div>
+    </div>
+
+    <div id="hud">
+      <div id="progress-bar" title="Click to jump"><div id="progress-fill"></div></div>
+      <div id="controls">
+        <button type="button" id="btn-prev" title="Previous (←)" aria-label="Previous">‹</button>
+        <button type="button" id="btn-playpause" title="Play / Pause (Space)" aria-label="Play or pause">❚❚</button>
+        <button type="button" id="btn-next" title="Next (→)" aria-label="Next">›</button>
+        <button type="button" id="btn-fs" title="Fullscreen (F)" aria-label="Fullscreen">⛶</button>
+        <button type="button" id="btn-exit" title="Back to editor (Esc)" aria-label="Back to editor">✕</button>
+      </div>
+      <div id="timer">0:00</div>
+      <div id="counter">1 / 1</div>
+    </div>
+
+    <audio id="music" loop preload="auto"></audio>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
